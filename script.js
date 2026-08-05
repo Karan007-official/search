@@ -31,69 +31,75 @@ const users = [
     }
 ];
 
+function showUser(arr) {
 
+    document.querySelector(".cards").innerHTML = "";
 
-
-
-
-function showUser(arr){
-  arr.forEach((user)=>{
-        document.querySelector(".cards").innerHTML = "";
-
-
+    if (arr.length === 0) {
+        document.querySelector(".cards").innerHTML = `
+            <h2 style="color:white; text-align:center;">
+                User Not Found 😔
+            </h2>
+        `;
+        return;
+    }
 
     arr.forEach(function (user) {
 
         const card = document.createElement("div");
         card.classList.add("card");
 
+        // Image
         const img = document.createElement("img");
         img.src = user.image;
         img.classList.add("bg-img");
+        img.alt = "User Image";
 
+        // Blurred Layer
+        const blurredLayer = document.createElement("div");
+        blurredLayer.style.backgroundImage = `url(${user.image})`;
+        blurredLayer.classList.add("blurred-layer");
+
+        // Content
         const content = document.createElement("div");
         content.classList.add("content");
 
+        // Heading
         const heading = document.createElement("h3");
         heading.textContent = user.name;
 
+        // Paragraph
         const paragraph = document.createElement("p");
         paragraph.textContent = user.description;
 
+        // Append Elements
         content.appendChild(heading);
         content.appendChild(paragraph);
 
         card.appendChild(img);
+        card.appendChild(blurredLayer);
         card.appendChild(content);
-document.querySelector(".cards").appendChild(card)
 
+        document.querySelector(".cards").appendChild(card);
 
     });
 
-    
-  })
 }
 
+showUser(users);
 
-    showUser(users);
+let inp = document.querySelector(".inp");
 
+inp.addEventListener("input", () => {
 
+    let newUser = users.filter(function (user) {
 
- let inp=document.querySelector(".inp");
+        return user.name
+            .toLowerCase()
+            .includes(inp.value.toLowerCase());
 
+    });
 
- inp.addEventListener("input",()=>{
-  let newUser=users.filter(function (user){
-    return user.name.toLowerCase().includes(inp.value.toLowerCase());
-  })
-showUser(newUser);
+    showUser(newUser);
 
-
- })
-
- 
-
-
-
-
-
+});
